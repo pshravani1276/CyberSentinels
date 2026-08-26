@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
-function Navbar() {
+function Navbar({ onLogin, onSignup }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -92,12 +92,19 @@ function Navbar() {
             <span>VIEW DEMO</span>
             <span>↗</span>
           </button>
-
-          <button className="navbar-auth navbar-login" type="button">
+          <button
+            className="navbar-auth navbar-login"
+            type="button"
+            onClick={onLogin}
+          >
             LOGIN
           </button>
 
-          <button className="navbar-auth navbar-signup" type="button">
+          <button
+            className="navbar-auth navbar-signup"
+            type="button"
+            onClick={onSignup}
+          >
             SIGN UP
           </button>
 
